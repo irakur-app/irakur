@@ -595,7 +595,8 @@ const Reader = (
 				className="word-container"
 				style={{
 					height: '60vh',
-					width: '60vw',overflow:'auto',
+					width: '60vw',
+					overflow:'auto',
 					writingMode: selectedWritingMode,
 					textOrientation: 'upright'
 				}}
