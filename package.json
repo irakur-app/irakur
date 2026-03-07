@@ -5,14 +5,14 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/irakur-app/irakur.git"
+    "url": "git+https://codeberg.org/irakur/irakur.git"
   },
-  "author": "Ander Aginaga San Sebastián (a.k.a. Laquin or Laquinh)",
+  "author": "Ander Aginaga San Sebastián (a.k.a Laquin)",
   "license": "SEE LICENSE IN <LICENSE>",
   "bugs": {
-    "url": "https://github.com/irakur-app/irakur/issues"
+    "url": "https://codeberg.org/irakur/irakur/issues"
   },
-  "homepage": "https://github.com/irakur-app/irakur#readme",
+  "homepage": "https://codeberg.org/irakur/irakur#readme",
   "dependencies": {
     "concurrently": "^8.2.2",
     "wait-on": "^7.2.0"
