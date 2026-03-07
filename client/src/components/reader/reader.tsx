@@ -12,6 +12,8 @@ import { getUnixTime,tokenizeString } from '../../../../common/utils';
 import { backendConnector } from '../../backend-connector';
 import { Loading } from '../../components/loading';
 
+type WritingMode = React.CSSProperties['writingMode'];
+
 // https://stackoverflow.com/a/3169849
 const clearSelection = (): void => {
 	const selection = window.getSelection();
@@ -170,8 +172,18 @@ const Reader = (
 	const [firstSelectedWord, setFirstSelectedWord] = useState<HTMLElement | null>(null);
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [areButtonsDisabled, setAreButtonsDisabled] = useState<boolean>(false);
+	const [selectedWritingMode, setSelectedWritingMode] = useState<WritingMode>('horizontal-tb');
 
 	const ref = useRef<HTMLDivElement>(null);
+
+	const handleWritingModeChange = (event: React.ChangeEvent<HTMLSelectElement>): void => {
+		if (event.target === null)
+		{
+			return;
+		}
+
+		setSelectedWritingMode(event.target.value as WritingMode);
+	};
 
 	const updateTextStatistics = async (): Promise<void> => {
 		const newProgress = currentPage/textData.numberOfPages!;
@@ -579,7 +591,15 @@ const Reader = (
 			<span className="animation-fixer" style={{ backgroundColor: getStyle(98) }}></span>
 			<h1>{textData.title}</h1>
 			<h4>Page: {currentPage}</h4>
-			<div className="word-container" style={{ height: '60vh', overflowY: 'auto' }}>
+			<div
+				className="word-container"
+				style={{
+					height: '60vh',
+					width: '60vw',overflow:'auto',
+					writingMode: selectedWritingMode,
+					textOrientation: 'upright'
+				}}
+			>
 				{
 					words.map(renderWord)
 				}
@@ -629,6 +649,17 @@ const Reader = (
 						}
 					}
 				>Jump to page</button>
+				<select name="writingMode" id="writingMode" onChange={handleWritingModeChange}>
+					{
+						['horizontal-tb', 'vertical-rl', 'vertical-lr'].map(
+							(writingMode) =>(
+								<option value={writingMode} selected={writingMode == selectedWritingMode}>
+									{writingMode}
+								</option>
+							)
+						)
+					}
+				</select>
 			</div>
 		</div>
 	);
