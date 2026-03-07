@@ -31,7 +31,7 @@ The application hasn't been released yet, so only a developer installation metho
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/irakur-app/irakur.git
+git clone https://codeberg.org/irakur/irakur.git
 ```
 
 2. Navigate to the project directory:
@@ -54,7 +54,7 @@ npm run dev:app
 
 ## License
 
-Copyright (C) 2023-2024 Ander Aginaga San Sebastián (a.k.a. Laquin or Laquinh) <anderaginaga2@gmail.com>
+Copyright (C) Ander Aginaga San Sebastián (a.k.a Laquin) <anderaginaga2@gmail.com>
 
 This program is free software: you can redistribute it and/or modify it under the terms of version 3 of the GNU Affero General Public License as published by the Free Software Foundation.
 
