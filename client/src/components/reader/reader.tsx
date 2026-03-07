@@ -472,7 +472,7 @@ const Reader = (
 	);
 
 	//const spaceStyle: React.CSSProperties = { fontSize: (shouldShowSpaces ? undefined : 0) };
-	const whitespaceRender = (word: ReducedWordData): JSX.Element  =>
+	const whitespaceRender = (word: ReducedWordData): JSX.Element =>
 	{
 		if (languageData.shouldShowSpaces)
 		{
