@@ -19,9 +19,9 @@ const tokenizeString = (str: string, alphabet: string, intrawordPunctuation: str
 	 * 
 	 * There are three cases:
 	 * 	1. Intraword punctuation is followed by a non-alphabetical character:
-	 *      e.g. She said 'bye' and left (the second ' is followed by a whitespace)
+	 * 		e.g. She said 'bye' and left (the second ' is followed by a whitespace)
 	 * 	2. Intraword punctuation is preceded by a non-alphabetical character:
-	 *      e.g. She said 'bye' and left (the first ' is preceded by a whitespace)
+	 * 		e.g. She said 'bye' and left (the first ' is preceded by a whitespace)
 	 * 	3. Non-intraword punctuation, i.e. most token separators, such as whitespaces.
 	 * 
 	 * Note that we avoided to capture intraword punctuation that is surrounded by alphabet characters:
