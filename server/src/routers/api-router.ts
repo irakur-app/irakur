@@ -253,16 +253,17 @@ router.post(
 	'/words/',
 	errorWrapper(
 		(req: express.Request, res: express.Response): void => {
-			wordsController.addWord(
-				req.body.languageId,
-				req.body.content,
-				req.body.status,
-				req.body.entries,
-				req.body.notes,
-				req.body.timeAdded,
-				req.body.timeUpdated
+			res.json(
+				wordsController.addWord(
+					req.body.languageId,
+					req.body.content,
+					req.body.status,
+					req.body.entries,
+					req.body.notes,
+					req.body.timeAdded,
+					req.body.timeUpdated
+				)
 			);
-			res.sendStatus(200);
 		}
 	)
 );
