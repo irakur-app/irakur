@@ -7,7 +7,7 @@
 import React, { useEffect, useState } from 'react';
 import { v4 as uuid } from 'uuid';
 
-import { Entry, Language } from '@common/types';
+import { Entry, Language, Word } from '@common/types';
 import styles from './edit-word.module.css';
 import globalStyles from './../../styles/globals.module.css';
 import { getUnixTime } from '../../../../common/utils';
@@ -146,7 +146,7 @@ const EditWord = (
 
 		if (isNewWord)
 		{
-			await backendConnector.addWord(
+			const word: Word = await backendConnector.addWord(
 				languageData.id,
 				content as string,
 				newStatus,
@@ -155,6 +155,8 @@ const EditWord = (
 				getUnixTime(),
 				getUnixTime()
 			);
+
+			setId(word.id);
 		}
 		else
 		{

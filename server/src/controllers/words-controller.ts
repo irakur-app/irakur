@@ -19,7 +19,7 @@ class WordsController
 		notes: string,
 		timeAdded: number,
 		timeUpdated: number
-	): void
+	): Word
 	{
 		const language: Language = databaseManager.getFirstRow(
 			queries.getLanguage,
@@ -57,6 +57,8 @@ class WordsController
 				}
 			);
 		}
+
+		return this.getWord(wordId);
 	}
 
 	addWordsInBatch(

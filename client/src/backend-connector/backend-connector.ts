@@ -307,7 +307,7 @@ class BackendConnector
 		notes: string,
 		timeAdded: number,
 		timeUpdated: number
-	): Promise<boolean>
+	): Promise<Word>
 	{
 		const response: Response = await fetch(
 			'/api/words',
@@ -339,7 +339,7 @@ class BackendConnector
 			console.log('Word added');
 		}
 
-		return response.ok;
+		return await response.json();
 	}
 
 	async addWordsInBatch(
