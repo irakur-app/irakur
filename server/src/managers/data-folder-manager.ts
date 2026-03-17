@@ -134,8 +134,91 @@ class DataFolderManager
 			throw new Error('Profile ' + profileName + ' does not exist');
 		}
 		this.activeProfile = profileName;
+
+		this.manageBackups();
+
 		databaseManager.openDatabase(
 			path.join(getEnvironmentVariable('DATA_FOLDER_PATH'), 'profiles', profileName, 'database.db')
+		);
+	}
+
+	manageBackups(): void
+	{
+		if (!this.activeProfile)
+		{
+			throw new Error('Active profile not set');
+		}
+
+		const backupsPath: string = path.join(getEnvironmentVariable('DATA_FOLDER_PATH'), 'profiles', this.activeProfile, 'backups');
+		if (!fs.existsSync(backupsPath))
+		{
+			fs.mkdirSync(backupsPath);
+		}
+
+		const today: Date = new Date();
+		const todayBackupPath: string = path.join(
+			backupsPath,
+			'backup-'
+				+ today.getFullYear().toString()
+				+ ((today.getMonth() + 1) < 10 ? '0' : '')
+				+ (today.getMonth() + 1).toString()
+				+ ((today.getDate() + 1) < 10 ? '0' : '')
+				+ today.getDate().toString()
+				+ '.db.back'
+		);
+
+		if (fs.existsSync(todayBackupPath))
+		{
+			return;
+		}
+
+		const regex = /^backup-(\d{4})(\d{2})(\d{2})\.db\.back$/;
+
+		function isDateValid(year: number, month: number, day: number): boolean
+		{
+			const date = new Date(year, month - 1, day);
+			return (
+				date.getFullYear() === year
+					&& (date.getMonth() + 1) === month
+					&& date.getDate() === day
+					&& date.getTime() < today.getTime()
+			);
+		}
+
+		let matchingFiles = fs.readdirSync(backupsPath, { withFileTypes: true })
+			.filter((dirent: fs.Dirent) => (!dirent.isDirectory()))
+			.map(
+				(dirent: fs.Dirent) => {
+					const match = dirent.name.match(regex);
+					if (match === null || match === undefined || match.length < 4)
+					{
+						return null;
+					}
+					const year: number = parseInt(match[1]);
+					const month: number = parseInt(match[2]);
+					const day: number = parseInt(match[3]);
+
+					if (!isDateValid(year, month, day))
+					{
+						return null;
+					}
+
+					const date = new Date(year, month - 1, day);
+
+					return { dirent, date };
+				}
+			)
+			.filter(item => item !== null)
+			.sort((a, b) => a!.date.getTime() - b!.date.getTime());
+
+		for (let i = 0; i < (matchingFiles.length - 6); ++i)
+		{
+			fs.unlinkSync(path.join(matchingFiles[i]!.dirent.parentPath, matchingFiles[i]!.dirent.name));
+		}
+
+		fs.copyFileSync(
+			path.join(getEnvironmentVariable('DATA_FOLDER_PATH'), 'profiles', this.activeProfile, 'database.db'),
+			todayBackupPath
 		);
 	}
 
