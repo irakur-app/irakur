@@ -5,27 +5,35 @@
  */
 
 import { Link } from 'react-router-dom';
+import * as smalltalk from 'smalltalk';
 
 import { Language } from '@common/types';
 import { backendConnector } from '../../backend-connector';
 
 const LanguageCard = ({ language }: { language: Language }): JSX.Element => {
 	const handleDelete = async (): Promise<void> => {
-		const enteredText: string | null = prompt(
-			"Do you really want to delete language '" + language.name
-				+ "' (ID: " + language.id + ")?\n"
-				+ "*It will permanently delete all texts and all words associated with it*.\nType 'DELETE' to confirm."
-		);
-		if (enteredText !== "DELETE")
+		try
 		{
-			alert("Deletion canceled. Incorrect confirmation text.");
-			return;
+			const enteredText: string | null = await smalltalk.prompt(
+				"Delete language",
+				"Do you really want to delete language '" + language.name
+					+ "' (ID: " + language.id + ")?\n"
+					+ "*It will permanently delete all texts and all words associated with it*.\nType 'DELETE' to confirm."
+			);
+			if (enteredText?.toLowerCase() !== "delete")
+			{
+				await smalltalk.alert("Deletion canceled", "Deletion canceled. Incorrect confirmation text.");
+				return;
+			}
+			const wasDeleted: boolean = await backendConnector.deleteLanguage(language.id);
+			if (wasDeleted)
+			{
+				window.location.reload();
+			}
 		}
-
-		const wasDeleted: boolean = await backendConnector.deleteLanguage(language.id);
-		if (wasDeleted)
+		catch (error)
 		{
-			window.location.reload();
+			// Cancel / Close button
 		}
 	};
 

@@ -36,7 +36,7 @@ const queries: Record<string, string> = {
 		time_finished INTEGER,
 		progress REAL NOT NULL DEFAULT 0,
 		CONSTRAINT pk__text__id PRIMARY KEY (id),
-		CONSTRAINT fk__text__language_id FOREIGN KEY (language_id) REFERENCES language (id),
+		CONSTRAINT fk__text__language_id FOREIGN KEY (language_id) REFERENCES language (id) ON DELETE CASCADE,
 		CONSTRAINT uq__text__language_id__title UNIQUE (language_id, title)
 	)`,
 	createPageTable: `CREATE TABLE IF NOT EXISTS page (
@@ -45,7 +45,7 @@ const queries: Record<string, string> = {
 		position INTEGER,
 		content TEXT NOT NULL,
 		CONSTRAINT pk__page__id PRIMARY KEY (id),
-		CONSTRAINT fk__page__text_id FOREIGN KEY (text_id) REFERENCES text (id),
+		CONSTRAINT fk__page__text_id FOREIGN KEY (text_id) REFERENCES text (id) ON DELETE CASCADE,
 		CONSTRAINT uq__page__text_id__position UNIQUE (text_id, position)
 	)`,
 	createWordTable: `CREATE TABLE IF NOT EXISTS word (
@@ -58,7 +58,7 @@ const queries: Record<string, string> = {
 		time_updated INTEGER NOT NULL,
 		token_count INTEGER NOT NULL DEFAULT 1,
 		CONSTRAINT pk__word__id PRIMARY KEY (id),
-		CONSTRAINT fk__word__language_id FOREIGN KEY (language_id) REFERENCES language (id),
+		CONSTRAINT fk__word__language_id FOREIGN KEY (language_id) REFERENCES language (id) ON DELETE CASCADE,
 		CONSTRAINT uq__word__language_id__content UNIQUE (language_id, content)
 	)`,
 	createEntryTable: `CREATE TABLE IF NOT EXISTS entry (
@@ -68,7 +68,7 @@ const queries: Record<string, string> = {
 		meaning TEXT NOT NULL,
 		reading TEXT NOT NULL,
 		CONSTRAINT pk__entry__id PRIMARY KEY (id),
-		CONSTRAINT fk__entry__word_id FOREIGN KEY (word_id) REFERENCES word (id),
+		CONSTRAINT fk__entry__word_id FOREIGN KEY (word_id) REFERENCES word (id) ON DELETE CASCADE,
 		CONSTRAINT uq__entry__word_id__position UNIQUE (word_id, position)
 	)`,
 	createWordStatusLogTable: `CREATE TABLE IF NOT EXISTS word_status_log (
@@ -77,7 +77,7 @@ const queries: Record<string, string> = {
 		status INTEGER NOT NULL,
 		time_updated INTEGER NOT NULL,
 		CONSTRAINT pk__word_status_log__id PRIMARY KEY (id),
-		CONSTRAINT fk__word_status_log__word_id FOREIGN KEY (word_id) REFERENCES word (id),
+		CONSTRAINT fk__word_status_log__word_id FOREIGN KEY (word_id) REFERENCES word (id) ON DELETE CASCADE,
 		CONSTRAINT uq__word_status_log__word_id__time_updated UNIQUE (word_id, time_updated)
 	)`,
 	createTextProgressLogTable: `CREATE TABLE IF NOT EXISTS text_progress_log (
@@ -86,7 +86,7 @@ const queries: Record<string, string> = {
 		progress REAL NOT NULL,
 		time_updated INTEGER NOT NULL,
 		CONSTRAINT pk__text_progress_log__id PRIMARY KEY (id),
-		CONSTRAINT fk__text_progress_log__text_id FOREIGN KEY (text_id) REFERENCES text (id),
+		CONSTRAINT fk__text_progress_log__text_id FOREIGN KEY (text_id) REFERENCES text (id) ON DELETE CASCADE,
 		CONSTRAINT uq__text_progress_log__text_id__time_updated UNIQUE (text_id, time_updated)
 	)`,
 	createCollectionTable: `CREATE TABLE IF NOT EXISTS collection (
@@ -100,8 +100,8 @@ const queries: Record<string, string> = {
 		collection_id INTEGER,
 		text_id INTEGER,
 		CONSTRAINT pk__collection_text__id PRIMARY KEY (id),
-		CONSTRAINT fk__collection_text__collection_id FOREIGN KEY (collection_id) REFERENCES collection (id),
-		CONSTRAINT fk__collection_text__text_id FOREIGN KEY (text_id) REFERENCES text (id)
+		CONSTRAINT fk__collection_text__collection_id FOREIGN KEY (collection_id) REFERENCES collection (id) ON DELETE CASCADE,
+		CONSTRAINT fk__collection_text__text_id FOREIGN KEY (text_id) REFERENCES text (id) ON DELETE CASCADE,
 		CONSTRAINT uq__collection_text__collection_id__text_id UNIQUE (collection_id, text_id)
 	)`,
 	//#endregion
