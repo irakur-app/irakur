@@ -5,27 +5,29 @@
  */
 
 import { Link } from 'react-router-dom';
+import * as smalltalk from 'smalltalk';
 
 import { Text } from '@common/types';
 import { backendConnector } from '../../backend-connector';
 
 const TextCard = ({ text }: { text: Text }): JSX.Element => {
 	const handleDelete = async (): Promise<void> => {
-		const enteredText: string | null = prompt(
-			"Do you really want to delete text '" + text.title
-				+ "' (ID: " + text.id + ")?\n"
-				+ "Type 'DELETE' to confirm."
-		);
-		if (enteredText !== "DELETE")
+		try
 		{
-			alert("Deletion canceled. Incorrect confirmation text.");
-			return;
+			await smalltalk.confirm(
+				"Delete text",
+				"Do you really want to delete text '" + text.title
+					+ "' (ID: " + text.id + ")?"
+			);
+			const wasDeleted: boolean = await backendConnector.deleteText(text.id);
+			if (wasDeleted)
+			{
+				window.location.reload();
+			}
 		}
-
-		const wasDeleted: boolean = await backendConnector.deleteText(text.id);
-		if (wasDeleted)
+		catch (error)
 		{
-			window.location.reload();
+			// Cancel / Close button
 		}
 	};
 
