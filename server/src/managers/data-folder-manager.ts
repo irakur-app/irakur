@@ -216,10 +216,15 @@ class DataFolderManager
 			fs.unlinkSync(path.join(matchingFiles[i]!.dirent.parentPath, matchingFiles[i]!.dirent.name));
 		}
 
-		fs.copyFileSync(
-			path.join(getEnvironmentVariable('DATA_FOLDER_PATH'), 'profiles', this.activeProfile, 'database.db'),
-			todayBackupPath
-		);
+		const databasePath = path.join(getEnvironmentVariable('DATA_FOLDER_PATH'), 'profiles', this.activeProfile, 'database.db');
+
+		if (fs.existsSync(databasePath))
+		{
+			fs.copyFileSync(
+				databasePath,
+				todayBackupPath
+			);
+		}
 	}
 
 	deleteProfile(profileName: string): void
